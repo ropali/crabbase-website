@@ -3,8 +3,13 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # crabbase's notify-website workflow dispatches this event after doc changes
+  # merge to main, so the site updates immediately instead of waiting for cron.
+  repository_dispatch:
+    types: [crabbase-docs-updated]
   workflow_dispatch:
-  # docs are pulled from ropali/crabbase@main at build time: rebuild daily to pick up doc changes
+  # Fallback: docs are pulled from ropali/crabbase@main at build time, so
+  # rebuild daily in case a dispatch was missed.
   schedule:
     - cron: "17 4 * * *"
 
@@ -37,6 +42,9 @@ jobs:
         run: npm run build
         env:
           DOCS_STRICT: "1"
+          # Pin to the commit that triggered the dispatch; fall back to main for
+          # pushes, manual runs, and the daily schedule.
+          DOCS_REF: ${{ github.event.client_payload.sha || 'main' }}
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

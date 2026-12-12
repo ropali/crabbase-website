@@ -104,8 +104,8 @@ Edit the source of truth in the main Crabbase repository (`docs/` on `main`), pu
 1. Push the repository to GitHub.
 2. Open **Settings → Pages** and set **Source** to **GitHub Actions**.
 3. Push to `main`. The workflow in `.github/workflows/deploy.yml` builds the site and deploys `dist/`.
-   It also runs daily (04:17 UTC) so documentation changes merged in `ropali/crabbase` reach the
-   site without a manual deploy.
+   It also runs daily (04:17 UTC) as a fallback, and is triggered immediately when
+   `ropali/crabbase` dispatches `crabbase-docs-updated` after documentation changes merge.
 
 If your default branch is not `main`, update the workflow. You can also deploy `dist/` to Netlify,
 Cloudflare Pages, Vercel or any static host.
