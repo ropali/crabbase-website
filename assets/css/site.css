@@ -229,7 +229,7 @@
   min-height: 0;
 }
 .adm__scroll { overflow: hidden; }
-.adm__table { width: 100%; border-collapse: collapse; min-width: 1040px; }
+.adm__table { width: 100%; border-collapse: collapse; }
 .adm__table th {
   text-align: left;
   padding: 10px 12px;
@@ -370,7 +370,7 @@
 .steps-list__n {
   flex: none; width: 22px; height: 22px; border-radius: 50%;
   display: grid; place-items: center;
-  background: var(--p-ink); color: var(--p-bg);
+  background: var(--p-action); color: var(--p-action-ink);
   font: 500 12px/1 var(--font-mono);
   margin-top: 1px;
 }
@@ -528,10 +528,14 @@ footer#contact.closing .closing__links {
   .adm__crumb { padding: 12px 14px 8px; font-size: 12px; }
   .adm__tool { width: 14px; height: 14px; }
   .adm__chip { height: 26px; padding: 0 9px; font-size: 10px; }
+  .adm__chip:not(.adm__chip--primary) { display: none; }
   .adm__filter { margin: 0 14px 10px; height: 34px; padding-inline: 10px; font-size: 11px; }
   .adm__key { display: none; }
+  .adm__table th:nth-child(4), .adm__table td:nth-child(4),
+  .adm__table th:nth-child(5), .adm__table td:nth-child(5) { display: none; }
+  .adm__table td { max-width: 150px; }
+  .adm__table td.mono { max-width: 104px; }
   .adm__tablecard { margin: 0 14px; }
-  .adm__table { min-width: 620px; }
   .adm__foot { padding: 8px 12px; font-size: 10px; }
   .adm__pager b { padding: 3px 6px; }
 }
@@ -629,8 +633,8 @@ footer#contact.closing .closing__links {
 .adm__ph > span:nth-child(3) { animation-delay: 3s; }
 
 @keyframes adm-hint {
-  0%, 29% { opacity: 1; transform: none; }
-  33%, 100% { opacity: 0; transform: translateY(-3px); }
+  0%, 33.3% { opacity: 1; transform: none; }
+  33.4%, 100% { opacity: 0; transform: translateY(-3px); }
 }
 
 .adm__refresh { transform-origin: 50% 50%; animation: adm-refresh 4.6s ease-in-out 0.8s infinite; }
@@ -686,3 +690,72 @@ footer#contact.closing .closing__links {
 .term__str { color: #c8d7a6; }
 .term .tok-key { color: #f3c9a8; }
 .term .tok-str { color: #c8d7a6; }
+
+/* ---------------------------------------------------------------------------------------------
+   Aesthetic pass: warm depth behind the page, a halo under the hero window, one dark statement
+   band, and the name set wide at the foot.
+   --------------------------------------------------------------------------------------------- */
+body:not(.docs) {
+  background-image:
+    radial-gradient(68% 42% at 50% -6%, rgb(254 93 74 / 0.1), transparent 70%),
+    radial-gradient(45% 34% at 104% 104%, rgb(171 40 21 / 0.05), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+  background-attachment: fixed, fixed, scroll;
+}
+
+.hero--centred { position: relative; }
+.hero--centred::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: min(1180px, 98vw);
+  height: 580px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgb(254 93 74 / 0.16), rgb(254 93 74 / 0) 72%);
+  filter: blur(36px);
+  pointer-events: none;
+  z-index: 0;
+}
+.hero--centred > .wrap { position: relative; z-index: 1; }
+.hero--centred .hero__window {
+  box-shadow:
+    0 60px 100px -60px rgb(38 24 22 / 0.55),
+    0 18px 40px -30px rgb(38 24 22 / 0.35);
+}
+
+/* the statement, on the inverse ground with a warm glow */
+.section--statement {
+  position: relative;
+  isolation: isolate;
+}
+.section--statement::before {
+  content: "";
+  position: absolute;
+  left: 6%;
+  top: 28%;
+  width: min(760px, 80vw);
+  height: 460px;
+  background: radial-gradient(closest-side, rgb(254 93 74 / 0.22), rgb(254 93 74 / 0) 70%);
+  filter: blur(44px);
+  pointer-events: none;
+  z-index: -1;
+}
+.section--statement .mo-la__sub { color: #b8aca5; }
+.section--statement .link { text-decoration-color: rgb(239 233 225 / 0.35); }
+.section--statement .link:hover { text-decoration-color: currentColor; }
+
+/* the name at the foot */
+.footer__word {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(72px, 12vw, 176px);
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+  margin: 56px 0 12px;
+  font-stretch: var(--display-stretch);
+}
+@media (max-width: 639px) {
+  .footer__word { margin-top: 36px; margin-bottom: 4px; }
+}

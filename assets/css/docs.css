@@ -20,7 +20,9 @@
 
 html { scroll-padding-top: calc(var(--docs-nav) + 24px); }
 body.docs {
-  background: var(--p-bg);
+  background-color: var(--p-bg);
+  background-image: radial-gradient(70% 26% at 50% -4%, rgb(254 93 74 / 0.06), transparent 70%);
+  background-attachment: fixed;
   color: var(--p-ink);
   font-family: var(--font-text);
   font-size: 17px;
